@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 app = FastAPI()
 TASKS: dict[int, dict] = {}
@@ -7,6 +7,9 @@ _next_id = 1
 
 class TaskIn(BaseModel):
     title: str
+
+class TaskPatch(BaseModel):
+    title: str = Field(min_length=1)
 
 @app.get('/health')
 def health() -> dict[str, str]:
@@ -32,3 +35,20 @@ def complete_task(task_id: int):
         raise HTTPException(404, 'not found')
     task['status'] = 'done'
     return task
+
+@app.patch('/tasks/{task_id}')
+def rename_task(task_id: int, body: TaskPatch) -> dict:
+    task = TASKS.get(task_id)
+    if not task:
+        raise HTTPException(404, 'not found')
+    title = body.title.strip()
+    if not title:
+        raise HTTPException(422, 'title must not be empty')
+    task['title'] = title
+    return task
+
+@app.delete('/tasks/{task_id}', status_code=204)
+def delete_task(task_id: int) -> None:
+    if task_id not in TASKS:
+        raise HTTPException(404, 'not found')
+    del TASKS[task_id]
