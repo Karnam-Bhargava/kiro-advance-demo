@@ -8,6 +8,10 @@ _next_id = 1
 class TaskIn(BaseModel):
     title: str
 
+@app.get('/health')
+def health() -> dict[str, str]:
+    return {'status': 'ok'}
+
 @app.post('/tasks', status_code=201)
 def create_task(body: TaskIn):
     global _next_id
