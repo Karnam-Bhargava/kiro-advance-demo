@@ -1,0 +1,172 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add the property-testing dependency and test scaffolding": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056983340
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056996919
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057161876
+      }
+    ],
+    "2. Write the failing exploration test (fails on unfixed code)": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056983530
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057171745
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057564792
+      }
+    ],
+    "3.1 Property P2 — unfiltered completeness: for a hypothesis-generated set of created tasks, assert `GET /tasks` (no status) returns all stored tasks in insertion order; run at least 100 examples; confirm it PASSES on unfixed code": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056983593
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057576780
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057676071
+      }
+    ],
+    "3.2 Property P3 — field integrity and status partition: for a generated set of tasks, assert returned objects keep stored `id`/`title`/`status`, and that concatenating filtered results over every present status reproduces the unfiltered list; run at least 100 examples; confirm it PASSES on unfixed code": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056983668
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057705145
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057848867
+      }
+    ],
+    "4. Checkpoint: confirm test baseline": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056983736
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057863236
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057921735
+      }
+    ],
+    "5. Implement the fix in `list_tasks`": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056983800
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057929835
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797058006393
+      }
+    ],
+    "6.1 Property P1 — filter correctness: for a generated set of tasks and a chosen status, assert `GET /tasks?status=s` equals exactly the stored tasks whose status is `s`, in insertion order; run at least 100 examples": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056983862
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797058017067
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797058088748
+      }
+    ],
+    "6.2 Edge case: request a status matched by no seeded task and assert the response is an empty list": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056983933
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797058096680
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797058143039
+      }
+    ],
+    "7. Checkpoint: regression and integration verification": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797056984008
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797058152773
+      },
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797058245528
+      }
+    ],
+    "3. Write preservation property tests (pass on unfixed code)": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797057849070
+      }
+    ],
+    "6. Write the filter-correctness property and edge case (pass on fixed code)": [
+      {
+        "executionId": "81277a14-2f2c-4705-a95b-891c63b50995",
+        "chatSessionId": "sess_19baa5f4-db33-4437-9165-8c86c5c347b1",
+        "timestamp": 1797058143180
+      }
+    ]
+  }
+}

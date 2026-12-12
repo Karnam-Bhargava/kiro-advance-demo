@@ -25,8 +25,10 @@ def create_task(body: TaskIn):
 
 @app.get('/tasks')
 def list_tasks(status: str | None = None):
-    # SEEDED BUG for Topic 2: the status filter is ignored
-    return list(TASKS.values())
+    tasks = TASKS.values()
+    if status is not None:
+        return [t for t in tasks if t['status'] == status]
+    return list(tasks)
 
 @app.post('/tasks/{task_id}/complete')
 def complete_task(task_id: int):
